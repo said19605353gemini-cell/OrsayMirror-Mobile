@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Orsay Mirror</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #070d18;
+            color: #eaf1fb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding-bottom: 28px;
+        }
+        .header {
+            background: #0d182b;
+            border-bottom: 1px solid #1e3354;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .badge {
+            background: #0ea5e9;
+            color: #031525;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .title { font-size: 17px; font-weight: 700; }
+        .pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #1a273d;
+            color: #93a8c7;
+            border: 1px solid #2b4166;
+        }
+        .pill.online {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: #10b981;
+        }
+        .wrap { padding: 14px; max-width: 600px; margin: 0 auto; }
+        .card {
+            background: #0f1b30;
+            border: 1px solid #1e3354;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #7dd3fc;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero-btn {
+            width: 100%;
+            min-height: 60px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #031525;
+            background: linear-gradient(135deg, #38bdf8, #10b981);
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .hero-btn.active {
+            color: #fee2e2;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+        .film-btn {
+            width: 100%;
+            min-height: 52px;
+            border: 1px solid #10b981;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ecfdf5;
+            background: #0f4c3a;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #9bb1d1;
+            background: #091222;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #1a2c4a;
+            margin-bottom: 10px;
+        }
+        .info-row b { color: #ffffff; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label.lbl { display: block; font-size: 11px; color: #8fa6c9; margin-bottom: 4px; }
+        select, input, textarea {
+            width: 100%;
+            background: #08101f;
+            border: 1px solid #243b61;
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .btn {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid #28416b;
+            background: #162846;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .btn-accent { background: #0ea5e9; color: #031525; border-color: #0ea5e9; }
+        .btn-red { background: #4c1721; border-color: #ef4444; color: #fee2e2; }
+        .btn-amber { background: #47300e; border-color: #f59e0b; color: #fef3c7; }
+        .hint { font-size: 12px; color: #8fa6c9; line-height: 1.45; }
+        .now-playing {
+            background: #091222;
+            border: 1px solid #1e3a5f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .now-title { font-weight: 700; color: #ffffff; margin-bottom: 4px; word-break: break-word; }
+        .now-time { font-size: 12px; color: #34d399; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">
+            <span class="badge">MIRROR</span>
+            <span class="title">Orsay Ekran Yansıt</span>
+        </div>
+        <span id="tvPill" class="pill">TV Bekleniyor...</span>
+    </div>
+
+    <div class="wrap">
+        <!-- ANA EKRAN VE FILM YANSITMA -->
+        <div class="card">
+            <div class="card-title">
+                <span>TEK DOKUNUŞLA TV'YE YANSIT</span>
+                <span id="fpsLabel">Hazır</span>
+            </div>
+
+            <button id="btnMirror" class="hero-btn" onclick="toggleMirror()">EKRANA YANSIT</button>
+            <button class="film-btn" onclick="pickVideo()">FİLM / VİDEO AÇ VE TV'YE YANSIT</button>
+
+            <div class="info-row">
+                <span>Telefon: <b id="phoneUrl">-</b></span>
+                <span>Kare: <b id="frameSeq">0</b></span>
+            </div>
+
+            <div class="grid-3">
+                <div>
+                    <label class="lbl">Çözünürlük</label>
+                    <select id="selRes" onchange="applyLiveConfig()">
+                        <option value="720">540p (Çok Hızlı)</option>
+                        <option value="960" selected>720p (Dengeli)</option>
+                        <option value="1280">HD (Yüksek)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="lbl">Akıcılık</label>
+                    <select id="selFps" onchange="applyLiveConfig()">
+                        <option value="12">12 FPS</option>
+                        <option value="20" selected>20 FPS (Film/Akıcı)</option>
+                        <option value="25">25 FPS</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="lbl">Kalite</label>
+                    <select id="selQuality" onchange="applyLiveConfig()">
+                        <option value="60">Hızlı (%60)</option>
+                        <option value="72" selected>Dengeli (%72)</option>
+                        <option value="85">Net (%85)</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="hint">
+                <b>VLC / Dosyalar / Galeri</b> içinden bir filme <b>Paylaş &rarr; Orsay Mirror</b> diyebilir ya da üst bildirim panelindeki <b>Orsay Yansıt</b> kutucuğundan ekranı anında TV'ye verebilirsiniz.
+            </p>
+        </div>
+
+        <!-- AKTIF FILM & OYNATMA KONTROLU -->
+        <div class="card">
+            <div class="card-title">FİLM &amp; YAYIN KONTROLÜ</div>
+            <div class="now-playing">
+                <div id="nowTitle" class="now-title">Aktif yayın yok</div>
+                <div id="nowTime" class="now-time">Beklemede</div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:10px;">
+                <button class="btn" onclick="sendCmd('seek_back')">-15 sn</button>
+                <button class="btn btn-accent" onclick="sendCmd('pause')">Oynat / Duraklat</button>
+                <button class="btn" onclick="sendCmd('seek_fwd')">+15 sn</button>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+                <button class="btn btn-amber" onclick="dlnaPushCurrent()">Doğrudan DLNA Gönder</button>
+                <button class="btn btn-red" onclick="stopAll()">Yansıtmayı Durdur</button>
+            </div>
+        </div>
+
+        <!-- FOTOGRAF, GORUNTU & SES -->
+        <div class="card">
+            <div class="card-title">FOTOĞRAF, EKRAN ORANI &amp; TV SESİ</div>
+            <div class="grid-2" style="margin-bottom:10px;">
+                <button class="btn" onclick="pickPhoto()">Fotoğraf Yansıt</button>
+                <button class="btn" onclick="sendCmd('rotate')">90° Döndür</button>
+                <button class="btn" onclick="sendCmd('fit')">Sığdır / Doldur</button>
+                <button class="btn" onclick="sendCmd('aspect')">16:9 / 4:3 Oran</button>
+            </div>
+            <div class="grid-3" style="margin-bottom:10px;">
+                <button class="btn" onclick="upnpVol(-4)">Ses -</button>
+                <button class="btn" onclick="upnpMute()">Sessiz</button>
+                <button class="btn" onclick="upnpVol(4)">Ses +</button>
+            </div>
+            <label class="lbl">TV IP Adresi (Doğrudan DLNA / UPnP Ses)</label>
+            <input id="tvIpInput" type="text" value="192.168.1.9" onchange="saveTvIp()" />
+        </div>
+    </div>
+
+    <script>
+        var isMirroring = false;
+        var upnpVolLevel = 20;
+        var upnpMuted = false;
+
+        function hasAndroid() {
+            return typeof window.OrsayMirrorAndroid !== 'undefined';
+        }
+
+        function formatMs(ms) {
+            if (!ms || ms < 0) { return '00:00'; }
+            var totalSec = Math.floor(ms / 1000);
+            var h = Math.floor(totalSec / 3600);
+            var m = Math.floor((totalSec % 3600) / 60);
+            var s = totalSec % 60;
+            var out = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+            if (h > 0) {
+                out = (h < 10 ? '0' : '') + h + ':' + out;
+            }
+            return out;
+        }
+
+        function toggleMirror() {
+            if (!hasAndroid()) { return; }
+            if (isMirroring) {
+                window.OrsayMirrorAndroid.stopScreenMirror();
+                refreshStatus();
+                return;
+            }
+            var dim = parseInt(document.getElementById('selRes').value, 10) || 960;
+            var fps = parseInt(document.getElementById('selFps').value, 10) || 20;
+            var q = parseInt(document.getElementById('selQuality').value, 10) || 72;
+            window.OrsayMirrorAndroid.startScreenMirror(dim, fps, q);
+        }
+
+        function applyLiveConfig() {
+            if (!hasAndroid() || !isMirroring) { return; }
+            var dim = parseInt(document.getElementById('selRes').value, 10) || 960;
+            var fps = parseInt(document.getElementById('selFps').value, 10) || 20;
+            var q = parseInt(document.getElementById('selQuality').value, 10) || 72;
+            window.OrsayMirrorAndroid.updateMirrorConfig(dim, fps, q);
+        }
+
+        window.onMirrorPermissionResult = function () {
+            setTimeout(refreshStatus, 250);
+        };
+
+        function pickPhoto() {
+            if (hasAndroid()) { window.OrsayMirrorAndroid.pickPhoto(); }
+        }
+
+        function pickVideo() {
+            if (hasAndroid()) { window.OrsayMirrorAndroid.pickVideo(); }
+        }
+
+        function sendCmd(cmd) {
+            if (hasAndroid()) { window.OrsayMirrorAndroid.sendCommand(cmd); }
+        }
+
+        function stopAll() {
+            if (!hasAndroid()) { return; }
+            window.OrsayMirrorAndroid.stopScreenMirror();
+            window.OrsayMirrorAndroid.sendCommand('stop');
+            refreshStatus();
+        }
+
+        function dlnaPushCurrent() {
+            if (!hasAndroid()) { return; }
+            var mediaUrl = window.OrsayMirrorAndroid.getLastMediaFullUrl();
+            var tvIp = document.getElementById('tvIpInput').value.trim();
+            if (!mediaUrl) {
+                window.OrsayMirrorAndroid.showToast('Once bir film veya fotograf secin');
+                return;
+            }
+            if (!tvIp) {
+                window.OrsayMirrorAndroid.showToast('TV IP adresi girin');
+                return;
+            }
+            window.OrsayMirrorAndroid.directUpnpAsync('dlna1', tvIp, 'dlnaPlay', mediaUrl);
+            window.OrsayMirrorAndroid.showToast('TV DLNA oynaticisina gonderildi');
+        }
+
+        function saveTvIp() {
+            if (hasAndroid()) {
+                window.OrsayMirrorAndroid.setTvIp(document.getElementById('tvIpInput').value.trim());
+            }
+        }
+
+        function upnpVol(delta) {
+            if (!hasAndroid()) { return; }
+            sendCmd(delta > 0 ? 'vol_up' : 'vol_down');
+            upnpVolLevel = Math.max(0, Math.min(100, upnpVolLevel + delta));
+            var ip = document.getElementById('tvIpInput').value.trim();
+            if (ip) {
+                window.OrsayMirrorAndroid.directUpnpAsync('v1', ip, 'setVolume', String(upnpVolLevel));
+            }
+        }
+
+        function upnpMute() {
+            if (!hasAndroid()) { return; }
+            sendCmd('mute');
+            upnpMuted = !upnpMuted;
+            var ip = document.getElementById('tvIpInput').value.trim();
+            if (ip) {
+                window.OrsayMirrorAndroid.directUpnpAsync('m1', ip, 'setMute', upnpMuted ? '1' : '0');
+            }
+        }
+
+        function refreshStatus() {
+            if (!hasAndroid()) { return; }
+            try {
+                var st = JSON.parse(window.OrsayMirrorAndroid.getStatusJson());
+                isMirroring = !!st.mirroring;
+                document.getElementById('phoneUrl').textContent = st.serverUrl || '-';
+                document.getElementById('frameSeq').textContent = String(st.frameSeq || 0);
+                document.getElementById('fpsLabel').textContent = isMirroring ? ((st.fps || 0) + ' FPS') : 'Hazır';
+
+                var btn = document.getElementById('btnMirror');
+                if (isMirroring) {
+                    btn.className = 'hero-btn active';
+                    btn.textContent = 'YANSITMAYI DURDUR';
+                } else {
+                    btn.className = 'hero-btn';
+                    btn.textContent = 'EKRANA YANSIT';
+                }
+
+                var pill = document.getElementById('tvPill');
+                if (st.tvConnected) {
+                    pill.className = 'pill online';
+                    pill.textContent = 'TV Bağlı (' + (st.tvIp || 'OK') + ')';
+                    if (st.tvIp && document.getElementById('tvIpInput').value === '192.168.1.9') {
+                        document.getElementById('tvIpInput').value = st.tvIp;
+                    }
+                } else {
+                    pill.className = 'pill';
+                    pill.textContent = 'TV Bekleniyor...';
+                }
+
+                var cast = st.cast || {};
+                var nowTitle = document.getElementById('nowTitle');
+                var nowTime = document.getElementById('nowTime');
+                if (cast.mode === 'screen') {
+                    nowTitle.textContent = 'Canlı Telefon Ekranı Yansıtılıyor';
+                    nowTime.textContent = (st.fps || 0) + ' FPS • Tüm ekran / VLC yayını';
+                } else if (cast.mode === 'video') {
+                    nowTitle.textContent = cast.caption || 'Film / Video Oynatılıyor';
+                    var ti = st.tvState && st.tvState.time ? st.tvState.time : null;
+                    if (ti && ti.durationMs > 0) {
+                        nowTime.textContent = formatMs(ti.currentMs) + ' / ' + formatMs(ti.durationMs) + (ti.paused ? ' (Duraklatıldı)' : ' (Oynatılıyor)');
+                    } else {
+                        nowTime.textContent = 'TV donanım oynatıcısında (SEF) çalıyor';
+                    }
+                } else if (cast.mode === 'photo') {
+                    nowTitle.textContent = cast.caption || 'Fotoğraf Gösteriliyor';
+                    nowTime.textContent = 'TV ekranında açık';
+                } else {
+                    nowTitle.textContent = 'Aktif yayın yok';
+                    nowTime.textContent = 'Beklemede';
+                }
+            } catch (e) {}
+        }
+
+        if (hasAndroid()) {
+            document.getElementById('tvIpInput').value = window.OrsayMirrorAndroid.getTvIp() || '192.168.1.9';
+        }
+        refreshStatus();
+        setInterval(refreshStatus, 1000);
+    </script>
+</body>
+</html>
